@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import json
 import logging
 import os
 from typing import Optional
@@ -46,6 +47,16 @@ def _quiet_upgrade():
 
 DOCDB_HOST = os.getenv("DOCDB_HOST", "api.allenneuraldynamics.org")
 BATCH_SIZE = 50
+
+# A record that upgraded under a previous run but fails now is reported separately from
+# one that has never upgraded. Only the former means a V2 record that used to be current
+# is now stale, so only the former needs attention when it appears.
+REGRESSION_MANIFEST = os.getenv("REGRESSION_MANIFEST", "upgrade_regressions.json")
+
+# Fraction of attempted records that may regress before run() raises. Expressed as a
+# fraction rather than a count because an upgrader version bump re-processes every
+# record, so the number attempted varies by orders of magnitude between runs.
+REGRESSION_ALERT_FRACTION = float(os.getenv("REGRESSION_ALERT_FRACTION", "0.01"))
 
 
 # docdb
@@ -197,7 +208,9 @@ def _process_record(
     """Evaluate and process a single V1 record within a run() batch.
 
     Returns a status string indicating what happened:
-      "failed"        — upgrade or insert failed
+      "failed"        — upgrade or insert failed, and no previous run had succeeded
+      "regressed"     — upgrade failed but a previous run succeeded, so the existing
+                        V2 record is now stale (see REGRESSION_ALERT_FRACTION)
       "inserted"      — new v2 record successfully created
       "queued_upsert" — existing v2 record queued for batch upsert
     """
@@ -218,6 +231,13 @@ def _process_record(
     upgraded_model, failure_result = _attempt_upgrade(data_dict, v2_record)
     if failure_result is not None:
         upgrade_results.append(failure_result)
+        if row.get("status") == "success":
+            _logger.warning(
+                f"Record {record_id} regressed: upgraded under upgrader "
+                f"{row.get('upgrader_version')} but fails under {upgrader_version}. "
+                f"Its V2 record ({existing_v2_id}) is left in place and is now stale."
+            )
+            return "regressed"
         return "failed"
 
     if existing_v2_id:
@@ -310,6 +330,7 @@ def _process_upgrade_batch(
     summary_stats: dict[str, int],
     upgraded_names: list[str],
     failed_names: list[str],
+    regressed_names: list[str],
 ) -> None:
     """Process the records in one fetched batch and update run statistics."""
     for record_id in batch_ids:
@@ -325,13 +346,15 @@ def _process_upgrade_batch(
             upgraded_names.append(name)
         elif status == "failed":
             failed_names.append(name)
+        elif status == "regressed":
+            regressed_names.append(name)
 
 
 def _process_upgrade_batches(
     ids_to_upgrade: list,
     zs_df: pd.DataFrame,
     num_skipped: int,
-) -> tuple[dict[str, int], list[str], list[str], pd.DataFrame]:
+) -> tuple[dict[str, int], list[str], list[str], list[str], pd.DataFrame]:
     """Fetch and process upgrade-eligible records in batches."""
     num_to_upgrade = len(ids_to_upgrade)
     all_upgrade_results: list[dict] = []
@@ -340,10 +363,12 @@ def _process_upgrade_batches(
         "inserted": 0,
         "queued_upsert": 0,
         "failed": 0,
+        "regressed": 0,
         "skipped": num_skipped,
     }
     upgraded_names: list[str] = []
     failed_names: list[str] = []
+    regressed_names: list[str] = []
 
     for i in range(0, num_to_upgrade, BATCH_SIZE):
         batch_ids = ids_to_upgrade[i: i + BATCH_SIZE]
@@ -360,6 +385,7 @@ def _process_upgrade_batches(
             summary_stats,
             upgraded_names,
             failed_names,
+            regressed_names,
         )
         print(f"Progress: {min(i + BATCH_SIZE, num_to_upgrade)}/{num_to_upgrade} upgrade-eligible records")
         _flush_pending_upserts(all_pending_upserts, all_upgrade_results)
@@ -368,7 +394,7 @@ def _process_upgrade_batches(
         all_upgrade_results.clear()
         zs_df = _zs_df
 
-    return summary_stats, upgraded_names, failed_names, zs_df
+    return summary_stats, upgraded_names, failed_names, regressed_names, zs_df
 
 
 def run_one(record_id: str):
@@ -435,6 +461,44 @@ def run_one(record_id: str):
     _save_results(zs_df, [result])
 
 
+def _write_regression_manifest(regressed_names: list[str]) -> None:
+    """Write the regressed records to a manifest for follow-up.
+
+    Written on every run, including when there are none, so that a manifest left by an
+    earlier run is never mistaken for the current state.
+    """
+    try:
+        with open(REGRESSION_MANIFEST, "w") as f:
+            json.dump(
+                {"upgrader_version": upgrader_version, "regressed": regressed_names},
+                f,
+                indent=2,
+            )
+    except OSError as e:
+        logging.error(f"Could not write regression manifest to {REGRESSION_MANIFEST}: {e}")
+
+
+def _check_regression_threshold(total_regressed: int, total_attempted: int) -> None:
+    """Raise when regressions exceed REGRESSION_ALERT_FRACTION of attempted records.
+
+    Called at the very end of a run, once every result has been persisted. The exception
+    exists to make the failure visible to whatever schedules the sync; it does not
+    abandon work, and the records that did upgrade are already saved.
+    """
+    if not total_regressed:
+        return
+    fraction = total_regressed / max(1, total_attempted)
+    message = (
+        f"{total_regressed} of {total_attempted} attempted records regressed "
+        f"({fraction:.2%}); see {REGRESSION_MANIFEST}"
+    )
+    if fraction > REGRESSION_ALERT_FRACTION:
+        raise RuntimeError(
+            f"Upgrade regression threshold exceeded: {message} (limit {REGRESSION_ALERT_FRACTION:.2%})"
+        )
+    logging.warning(message)
+
+
 def run():
     """Upgrade all V1 records and persist results to the ZS tracking table."""
     global _zs_df
@@ -459,7 +523,7 @@ def run():
     num_skipped = num_records - num_to_upgrade
     print(f"Skipping {num_skipped} already up-to-date records; upgrading {num_to_upgrade}")
 
-    summary_stats, upgraded_names, failed_names, zs_df = _process_upgrade_batches(
+    summary_stats, upgraded_names, failed_names, regressed_names, zs_df = _process_upgrade_batches(
         ids_to_upgrade,
         zs_df,
         num_skipped,
@@ -472,8 +536,9 @@ def run():
     total_new = summary_stats["inserted"]
     total_re_upgraded = summary_stats["queued_upsert"]
     total_failed = summary_stats["failed"]
+    total_regressed = summary_stats["regressed"]
     total_skipped = summary_stats["skipped"]
-    total_processed = total_new + total_re_upgraded + total_failed + total_skipped
+    total_processed = total_new + total_re_upgraded + total_failed + total_regressed + total_skipped
 
     print("=" * 60)
     print("Upgrade run complete — summary:")
@@ -482,7 +547,8 @@ def run():
     print(f"  New upgrades (inserted):      {total_new}")
     print(f"  Re-upgraded (upserted):       {total_re_upgraded}")
     print(f"  Skipped (already up-to-date): {total_skipped}")
-    print(f"  Failed:                       {total_failed}")
+    print(f"  Failed (never upgraded):      {total_failed}")
+    print(f"  Regressed (was upgraded):     {total_regressed}")
     print("=" * 60)
     if upgraded_names:
         print("\nUpgraded records:")
@@ -492,6 +558,13 @@ def run():
         print("\nFailed records:")
         for name in failed_names:
             print(f"  ! {name}")
+    if regressed_names:
+        print("\nRegressed records (V2 copy left in place but now stale):")
+        for name in regressed_names:
+            print(f"  * {name}")
+
+    _write_regression_manifest(regressed_names)
+    _check_regression_threshold(total_regressed, total_processed - total_skipped)
 
 
 if __name__ == "__main__":
