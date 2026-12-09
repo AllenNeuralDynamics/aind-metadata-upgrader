@@ -1,5 +1,8 @@
 """Tests for the sync module helpers."""
 
+import json
+import os
+import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 import pandas as pd
@@ -227,6 +230,94 @@ class TestProcessRecord(unittest.TestCase):
 
         self.assertEqual(status, "failed")
         self.assertEqual(results[0]["status"], "failed")
+
+    @patch("aind_metadata_upgrader.sync.Upgrade")
+    @patch("aind_metadata_upgrader.sync.upgrader_version", "1.0.0")
+    def test_returns_regressed_when_an_earlier_run_succeeded(self, mock_upgrade_class):
+        """A record that upgraded before and fails now is regressed, not merely failed.
+
+        Distinguishing the two is the point: this record has a V2 copy that used to be
+        current and is now stale, whereas a plain failure never had one.
+        """
+        mock_upgrade_class.side_effect = RuntimeError("fail")
+        df = pd.DataFrame(
+            [
+                {
+                    "v1_id": "rec1",
+                    "v2_id": "v2_1",
+                    "upgrader_version": "0.9.0",
+                    "status": "success",
+                    "last_modified": "2024-01-01",
+                }
+            ]
+        )
+        # last_modified differs from the cached row, so the record is not skipped
+        data = {"_id": "rec1", "location": "loc1", "last_modified": "2024-01-02"}
+        results, upserts = [], []
+        status = sync._process_record(data, df, results, upserts, v2_record={"_id": "v2_1"})
+
+        self.assertEqual(status, "regressed")
+        self.assertEqual(results[0]["v2_id"], "v2_1")
+
+    @patch("aind_metadata_upgrader.sync.Upgrade")
+    @patch("aind_metadata_upgrader.sync.client_v2")
+    @patch("aind_metadata_upgrader.sync.upgrader_version", "1.0.0")
+    def test_previous_failure_is_not_counted_as_regression(self, mock_v2_client, mock_upgrade_class):
+        """A record that failed before and fails again is still just a failure."""
+        mock_upgrade_class.side_effect = RuntimeError("fail")
+        mock_v2_client.retrieve_docdb_records.return_value = []
+        df = pd.DataFrame(
+            [
+                {
+                    "v1_id": "rec1",
+                    "v2_id": None,
+                    "upgrader_version": "0.9.0",
+                    "status": "failed",
+                    "last_modified": "2024-01-01",
+                }
+            ]
+        )
+        data = {"_id": "rec1", "location": "loc1", "last_modified": "2024-01-02"}
+        results, upserts = [], []
+        status = sync._process_record(data, df, results, upserts)
+
+        self.assertEqual(status, "failed")
+
+
+class TestRegressionReporting(unittest.TestCase):
+    """Tests for the regression manifest and the alert threshold."""
+
+    def test_raises_when_threshold_exceeded(self):
+        """Regressions above the configured fraction must fail the run loudly."""
+        with patch.object(sync, "REGRESSION_ALERT_FRACTION", 0.01):
+            with self.assertRaises(RuntimeError):
+                sync._check_regression_threshold(10, 100)
+
+    def test_warns_without_raising_below_threshold(self):
+        """A regression count under the threshold is reported but does not fail the run."""
+        with patch.object(sync, "REGRESSION_ALERT_FRACTION", 0.5):
+            sync._check_regression_threshold(1, 100)
+
+    def test_no_regressions_never_raises(self):
+        """Zero regressions must not raise even with a zero threshold."""
+        with patch.object(sync, "REGRESSION_ALERT_FRACTION", 0.0):
+            sync._check_regression_threshold(0, 100)
+
+    def test_manifest_is_written_even_when_empty(self):
+        """An empty manifest is still written so a stale one cannot be misread as current."""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "regressions.json")
+            with patch.object(sync, "REGRESSION_MANIFEST", path):
+                sync._write_regression_manifest([])
+                sync._write_regression_manifest(["loc1", "loc2"])
+            with open(path) as f:
+                written = json.load(f)
+        self.assertEqual(written["regressed"], ["loc1", "loc2"])
+
+    def test_manifest_write_failure_does_not_raise(self):
+        """A manifest that cannot be written must not abort an otherwise good run."""
+        with patch.object(sync, "REGRESSION_MANIFEST", "/nonexistent-dir/regressions.json"):
+            sync._write_regression_manifest(["loc1"])
 
 
 class TestFlushPendingUpserts(unittest.TestCase):
