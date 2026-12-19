@@ -2,9 +2,11 @@
 
 import contextlib
 import io
+import json
 import logging
 import os
 from typing import Optional
+from urllib.parse import quote_plus
 from packaging.version import Version
 from aind_metadata_upgrader.upgrade import Upgrade
 from aind_data_access_api.document_db import MetadataDbClient
@@ -46,6 +48,8 @@ def _quiet_upgrade():
 
 DOCDB_HOST = os.getenv("DOCDB_HOST", "api.allenneuraldynamics.org")
 BATCH_SIZE = 50
+CHECKPOINT_SIZE = 1000
+_LOCATION_QUERY_BUDGET = 7000  # Leave space for the URL and other query parameters.
 
 
 # docdb
@@ -128,6 +132,22 @@ def _get_v2_record(location: str) -> Optional[dict]:
     return records[0] if records else None
 
 
+def _get_v2_records(locations: list[str]) -> dict[str, dict]:
+    """Fetch only V2 IDs, splitting long location lists to bound the encoded GET URL."""
+    if not locations:
+        return {}
+    query = {"location": {"$in": locations}}
+    if len(locations) > 1 and len(quote_plus(json.dumps(query))) > _LOCATION_QUERY_BUDGET:
+        mid = len(locations) // 2
+        return {**_get_v2_records(locations[:mid]), **_get_v2_records(locations[mid:])}
+
+    records = client_v2.retrieve_docdb_records(filter_query=query, projection={"_id": 1, "location": 1})
+    by_location = {}
+    for record in records:
+        by_location.setdefault(record["location"], record)
+    return by_location
+
+
 def upgrade_record(data_dict: dict, existing_v2_id: Optional[str] = None) -> Optional[dict]:
     """Run the upgrader on a v1 record.
 
@@ -189,14 +209,15 @@ def _attempt_upgrade(
 
 def _process_record(
     data_dict: dict,
-    zs_df: pd.DataFrame,
+    cache: dict[str, dict],
     upgrade_results: list[dict],
     pending_upserts: list[tuple],
-    v2_record: Optional[dict] = None,
+    v2_record: Optional[dict],
 ) -> str:
     """Evaluate and process a single V1 record within a run() batch.
 
     Returns a status string indicating what happened:
+      "skipped"       — already up-to-date
       "failed"        — upgrade or insert failed
       "inserted"      — new v2 record successfully created
       "queued_upsert" — existing v2 record queued for batch upsert
@@ -204,14 +225,10 @@ def _process_record(
     record_id = data_dict["_id"]
     location = data_dict.get("location")
 
-    row = _get_cache_row(zs_df, record_id)
+    row = cache.get(str(record_id), {})
     if row.get("upgrader_version") == upgrader_version and row.get("last_modified") == data_dict.get("last_modified"):
         _logger.debug(f"Record {record_id}: skipping — already up-to-date")
         return "skipped"
-
-    # v2_record is pre-fetched by the batch; fall back to individual fetch if not supplied
-    if v2_record is None and location:
-        v2_record = _get_v2_record(location)
 
     existing_v2_id = v2_record["_id"] if v2_record else None
 
@@ -245,7 +262,7 @@ def _process_record(
         return "inserted"
 
 
-def _build_upgrade_set(record_ids: list, zs_df: pd.DataFrame) -> list:
+def _build_upgrade_set(record_ids: list, cache: dict[str, dict]) -> list:
     """Pre-pass: batch-fetch slim projections to identify records that need upgrading.
 
     Fetches only _id and last_modified in batches of BATCH_SIZE, checks each
@@ -260,7 +277,7 @@ def _build_upgrade_set(record_ids: list, zs_df: pd.DataFrame) -> list:
             projection={"_id": 1, "last_modified": 1},
         )
         for rec in slim_records:
-            row = _get_cache_row(zs_df, rec["_id"])
+            row = cache.get(str(rec["_id"]), {})
             if not (
                 row.get("upgrader_version") == upgrader_version and row.get("last_modified") == rec.get("last_modified")
             ):
@@ -304,7 +321,7 @@ def _flush_pending_upserts(
 def _process_upgrade_batch(
     batch_ids: list,
     id_to_record: dict,
-    zs_df: pd.DataFrame,
+    cache: dict[str, dict],
     upgrade_results: list[dict],
     pending_upserts: list[tuple],
     summary_stats: dict[str, int],
@@ -312,13 +329,19 @@ def _process_upgrade_batch(
     failed_names: list[str],
 ) -> None:
     """Process the records in one fetched batch and update run statistics."""
+    locations = list(dict.fromkeys(r["location"] for r in id_to_record.values() if r.get("location")))
+    by_location = _get_v2_records(locations)
     for record_id in batch_ids:
         data_dict = id_to_record.get(record_id)
         if not data_dict:
             logging.warning(f"Record {record_id} not found in v1 database, skipping")
             continue
 
-        status = _process_record(data_dict, zs_df, upgrade_results, pending_upserts)
+        location = data_dict.get("location")
+        status = _process_record(data_dict, cache, upgrade_results, pending_upserts, by_location.get(location))
+        if status == "inserted" and location:
+            # Another V1 record in this batch may share the newly inserted location.
+            by_location[location] = {"_id": upgrade_results[-1]["v2_id"]}
         summary_stats[status] = summary_stats.get(status, 0) + 1
         name = data_dict.get("location") or str(record_id)
         if status in ("inserted", "queued_upsert"):
@@ -330,9 +353,10 @@ def _process_upgrade_batch(
 def _process_upgrade_batches(
     ids_to_upgrade: list,
     zs_df: pd.DataFrame,
+    cache: dict[str, dict],
     num_skipped: int,
 ) -> tuple[dict[str, int], list[str], list[str], pd.DataFrame]:
-    """Fetch and process upgrade-eligible records in batches."""
+    """Flush V2 writes each batch and checkpoint tracking data every CHECKPOINT_SIZE records and at the end."""
     num_to_upgrade = len(ids_to_upgrade)
     all_upgrade_results: list[dict] = []
     all_pending_upserts: list[tuple] = []
@@ -354,7 +378,7 @@ def _process_upgrade_batches(
         _process_upgrade_batch(
             batch_ids,
             id_to_record,
-            zs_df,
+            cache,
             all_upgrade_results,
             all_pending_upserts,
             summary_stats,
@@ -364,9 +388,10 @@ def _process_upgrade_batches(
         print(f"Progress: {min(i + BATCH_SIZE, num_to_upgrade)}/{num_to_upgrade} upgrade-eligible records")
         _flush_pending_upserts(all_pending_upserts, all_upgrade_results)
         all_pending_upserts.clear()
-        _save_results(zs_df, all_upgrade_results)
-        all_upgrade_results.clear()
-        zs_df = _zs_df
+        if len(all_upgrade_results) >= CHECKPOINT_SIZE or i + BATCH_SIZE >= num_to_upgrade:
+            _save_results(zs_df, all_upgrade_results)
+            all_upgrade_results.clear()
+            zs_df = _load_zs_cache()
 
     return summary_stats, upgraded_names, failed_names, zs_df
 
@@ -454,7 +479,10 @@ def run():
         print(f"Filtered tracking data to {len(zs_df)} records that exist in v1 database")
 
     # Pre-pass: identify which records actually need upgrading without fetching full payloads
-    ids_to_upgrade = _build_upgrade_set(record_ids, zs_df)
+    cache: dict[str, dict] = {}
+    for row in zs_df.to_dict(orient="records"):
+        cache.setdefault(str(row["v1_id"]), row)
+    ids_to_upgrade = _build_upgrade_set(record_ids, cache)
     num_to_upgrade = len(ids_to_upgrade)
     num_skipped = num_records - num_to_upgrade
     print(f"Skipping {num_skipped} already up-to-date records; upgrading {num_to_upgrade}")
@@ -462,6 +490,7 @@ def run():
     summary_stats, upgraded_names, failed_names, zs_df = _process_upgrade_batches(
         ids_to_upgrade,
         zs_df,
+        cache,
         num_skipped,
     )
 

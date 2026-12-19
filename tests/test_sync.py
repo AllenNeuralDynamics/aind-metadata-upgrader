@@ -151,27 +151,13 @@ class TestAttemptUpgrade(unittest.TestCase):
 class TestProcessRecord(unittest.TestCase):
     """Tests for _process_record — core skip/insert/upsert logic."""
 
-    def _empty_df(self):
-        """Returns an empty DataFrame with the ZS tracking columns."""
-        return pd.DataFrame(columns=sync._ZS_COLUMNS)
-
     @patch("aind_metadata_upgrader.sync.upgrader_version", "1.0.0")
     def test_skips_up_to_date_record(self):
         """Tests that a record already upgraded with the current version and same last_modified is skipped."""
-        df = pd.DataFrame(
-            [
-                {
-                    "v1_id": "rec1",
-                    "v2_id": "v2_1",
-                    "upgrader_version": "1.0.0",
-                    "status": "success",
-                    "last_modified": "2024-01-01",
-                }
-            ]
-        )
+        cache = {"rec1": {"upgrader_version": "1.0.0", "last_modified": "2024-01-01"}}
         data = {"_id": "rec1", "last_modified": "2024-01-01"}
         results, upserts = [], []
-        status = sync._process_record(data, df, results, upserts)
+        status = sync._process_record(data, cache, results, upserts, None)
         self.assertEqual(status, "skipped")
         self.assertEqual(results, [])
         self.assertEqual(upserts, [])
@@ -189,7 +175,7 @@ class TestProcessRecord(unittest.TestCase):
 
         data = {"_id": "rec1", "location": "loc1", "last_modified": "2024-01-01"}
         results, upserts = [], []
-        status = sync._process_record(data, self._empty_df(), results, upserts)
+        status = sync._process_record(data, {}, results, upserts, None)
 
         self.assertEqual(status, "inserted")
         self.assertEqual(len(results), 1)
@@ -207,7 +193,7 @@ class TestProcessRecord(unittest.TestCase):
         data = {"_id": "rec1", "location": "loc1", "last_modified": "2024-01-01"}
         existing_v2 = {"_id": "existing_v2"}
         results, upserts = [], []
-        status = sync._process_record(data, self._empty_df(), results, upserts, v2_record=existing_v2)
+        status = sync._process_record(data, {}, results, upserts, v2_record=existing_v2)
 
         self.assertEqual(status, "queued_upsert")
         self.assertEqual(len(upserts), 1)
@@ -223,7 +209,7 @@ class TestProcessRecord(unittest.TestCase):
 
         data = {"_id": "rec1", "location": "loc1", "last_modified": "2024-01-01"}
         results, upserts = [], []
-        status = sync._process_record(data, self._empty_df(), results, upserts)
+        status = sync._process_record(data, {}, results, upserts, None)
 
         self.assertEqual(status, "failed")
         self.assertEqual(results[0]["status"], "failed")
@@ -281,12 +267,8 @@ class TestBuildUpgradeSet(unittest.TestCase):
             {"_id": "rec1", "last_modified": "2024-01-01"},
             {"_id": "rec2", "last_modified": "2024-01-02"},
         ]
-        df = pd.DataFrame(
-            [
-                {"v1_id": "rec1", "upgrader_version": "1.0.0", "last_modified": "2024-01-01", "status": "success"},
-            ]
-        )
-        result = sync._build_upgrade_set(["rec1", "rec2"], df)
+        cache = {"rec1": {"upgrader_version": "1.0.0", "last_modified": "2024-01-01"}}
+        result = sync._build_upgrade_set(["rec1", "rec2"], cache)
         self.assertNotIn("rec1", result)
         self.assertIn("rec2", result)
 
@@ -297,8 +279,42 @@ class TestBuildUpgradeSet(unittest.TestCase):
         mock_v1_client.retrieve_docdb_records.return_value = [
             {"_id": "rec1", "last_modified": "2024-01-01"},
         ]
-        result = sync._build_upgrade_set(["rec1"], pd.DataFrame(columns=sync._ZS_COLUMNS))
+        result = sync._build_upgrade_set(["rec1"], {})
         self.assertEqual(result, ["rec1"])
+
+
+class TestUpgradeBatches(unittest.TestCase):
+    """Tests for batch reads and tracking checkpoints."""
+
+    @patch("aind_metadata_upgrader.sync.client_v2")
+    def test_long_locations_are_split(self, v2):
+        """Encoded locations that exceed the query budget are fetched separately."""
+        locations = [prefix + "/" * 1300 for prefix in ("a", "b")]
+        v2.retrieve_docdb_records.side_effect = [[{"location": loc, "_id": loc}] for loc in locations]
+        self.assertEqual(list(sync._get_v2_records(locations)), locations)
+        queries = [call.kwargs["filter_query"]["location"]["$in"] for call in v2.retrieve_docdb_records.call_args_list]
+        self.assertEqual(queries, [[locations[0]], [locations[1]]])
+
+    @patch("aind_metadata_upgrader.sync._zs_df", None)
+    @patch("aind_metadata_upgrader.sync.BATCH_SIZE", 3)
+    @patch("aind_metadata_upgrader.sync.CHECKPOINT_SIZE", 6)
+    @patch("aind_metadata_upgrader.sync.custom")
+    @patch("aind_metadata_upgrader.sync.Upgrade")
+    @patch("aind_metadata_upgrader.sync.client_v2")
+    @patch("aind_metadata_upgrader.sync.client_v1")
+    def test_batch_reads_and_cumulative_checkpoints(self, v1, v2, upgrade, custom):
+        """Batch misses do not trigger individual reads, and the final partial checkpoint retains earlier rows."""
+        records = [{"_id": str(i), "location": loc} for i, loc in enumerate(["a", "b", "b", "c", "d", "e", None])]
+        v1.retrieve_docdb_records.side_effect = [records[:3], records[3:6], records[6:]]
+        v2.retrieve_docdb_records.side_effect = [[{"location": "a", "_id": "old"}], []]
+        v2.insert_one_docdb_record.return_value.json.return_value = {"insertedId": "new"}
+        upgrade.return_value.metadata.model_dump.side_effect = dict
+        sync._process_upgrade_batches([r["_id"] for r in records], pd.DataFrame(columns=sync._ZS_COLUMNS), {}, 0)
+
+        self.assertEqual(v2.retrieve_docdb_records.call_count, 2)
+        self.assertEqual(v2.insert_one_docdb_record.call_count, 5)
+        self.assertEqual([c.kwargs["record"]["_id"] for c in v2.upsert_one_docdb_record.call_args_list], ["old", "new"])
+        self.assertEqual([len(c.kwargs["df"]) for c in custom.call_args_list], [6, 7])
 
 
 class TestSaveResults(unittest.TestCase):
