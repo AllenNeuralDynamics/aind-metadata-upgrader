@@ -132,6 +132,11 @@ class Upgrade:
         try:
             return TYPE_MAPPING[core_file].model_validate(data).model_dump()
         except ValidationError as e:
+            if core_file == "processing" and data.get("dependency_graph") is not None:
+                # Only discard the graph if the rest of processing validates unchanged.
+                processing = Processing.model_validate({**data, "dependency_graph": None})
+                logging.warning("Dropping invalid processing dependency_graph: %s", e)
+                return processing.model_dump()
             if core_file == "procedures":
                 logging.warning(f"procedures validation failed, using model_construct: {e}")
                 return TYPE_MAPPING[core_file].model_construct(**data).model_dump()
@@ -236,6 +241,8 @@ class Upgrade:
         # Metadata validation below validates every core model again. Keep the
         # standalone-core validation path, but avoid the duplicate round-trip
         # when full metadata validation is enabled.
-        if self.skip_metadata_validation or core_file == "data_description":
+        if self.skip_metadata_validation or core_file == "data_description" or (
+            core_file == "processing" and upgraded_data.get("dependency_graph") is not None
+        ):
             return self._try_validate(core_file, upgraded_data)
         return upgraded_data

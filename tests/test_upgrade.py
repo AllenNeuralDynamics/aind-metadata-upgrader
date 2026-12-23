@@ -41,6 +41,21 @@ upsert = False
 class TestUpgrade(unittest.TestCase):
     """Test the upgrade process"""
 
+    def test_processing_dependency_graph(self):
+        """Drop the incomplete HCR graph without dropping processes or replacing valid graphs."""
+        path = os.path.join(os.path.dirname(__file__), "records", "v1", "9ba717c8-0a68-4729-b73e-78556f1f71fb.json")
+        with open(path) as file:
+            record = json.load(file)
+
+        names = [process["name"] for process in record["processing"]["data_processes"]]
+        processing = Upgrade(record).metadata.processing
+        self.assertIsNone(processing.dependency_graph)
+        self.assertEqual([process.name for process in processing.data_processes], names)
+
+        graph = {name: [] for name in names}
+        record["processing"]["dependency_graph"] = graph
+        self.assertEqual(Upgrade(record).metadata.processing.dependency_graph, graph)
+
     def _fake_metadata(self, data_dict):
         """Add fake metadata fields if missing to allow upgrade to run, and return whether we had to add any"""
         fake = False

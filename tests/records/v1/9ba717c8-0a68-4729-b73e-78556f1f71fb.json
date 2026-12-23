@@ -1,0 +1,3201 @@
+{
+    "_id": "9ba717c8-0a68-4729-b73e-78556f1f71fb",
+    "describedBy": "https://raw.githubusercontent.com/AllenNeuralDynamics/aind-data-schema/main/src/aind_data_schema/core/metadata.py",
+    "schema_version": "1.2.1",
+    "name": "HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31",
+    "created": "2026-12-08T08:12:10.408088Z",
+    "last_modified": "2026-12-08T08:12:17.528Z",
+    "location": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31",
+    "metadata_status": "Invalid",
+    "external_links": {
+        "Code Ocean": [
+            "7837dd90-ebf6-4a8d-9f76-1aa2ddcd3cae"
+        ]
+    },
+    "subject": {
+        "describedBy": "https://raw.githubusercontent.com/AllenNeuralDynamics/aind-data-schema/main/src/aind_data_schema/core/subject.py",
+        "schema_version": "1.0.3",
+        "subject_id": "876351",
+        "sex": "Male",
+        "date_of_birth": "2026-06-14",
+        "genotype": "wt/wt",
+        "species": {
+            "name": "Mus musculus",
+            "registry": {
+                "name": "National Center for Biotechnology Information",
+                "abbreviation": "NCBI"
+            },
+            "registry_identifier": "NCBI:txid10090"
+        },
+        "alleles": [],
+        "background_strain": null,
+        "breeding_info": {
+            "breeding_group": "C57BL6J(Spare)",
+            "maternal_id": "849485",
+            "maternal_genotype": "wt/wt",
+            "paternal_id": "849484",
+            "paternal_genotype": "wt/wt"
+        },
+        "source": {
+            "name": "Allen Institute",
+            "abbreviation": "AI",
+            "registry": {
+                "name": "Research Organization Registry",
+                "abbreviation": "ROR"
+            },
+            "registry_identifier": "03cpe7c52"
+        },
+        "rrid": null,
+        "restrictions": null,
+        "wellness_reports": [],
+        "housing": null,
+        "notes": null
+    },
+    "data_description": {
+        "object_type": "Data description",
+        "describedBy": "https://raw.githubusercontent.com/AllenNeuralDynamics/aind-data-schema/main/src/aind_data_schema/core/data_description.py",
+        "schema_version": "2.4.1",
+        "license": "CC-BY-4.0",
+        "subject_id": "876351",
+        "creation_time": "2026-12-07T23:54:31.295274Z",
+        "tags": null,
+        "name": "HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31",
+        "institution": {
+            "name": "Allen Institute for Neural Dynamics",
+            "abbreviation": "AIND",
+            "registry": "Research Organization Registry (ROR)",
+            "registry_identifier": "04szwah67"
+        },
+        "funding_source": [
+            {
+                "object_type": "Funding",
+                "funder": {
+                    "name": "Allen Institute",
+                    "abbreviation": "AI",
+                    "registry": "Research Organization Registry (ROR)",
+                    "registry_identifier": "03cpe7c52"
+                },
+                "grant_number": null,
+                "fundee": [
+                    {
+                        "object_type": "Person",
+                        "name": "unknown",
+                        "registry": "Open Researcher and Contributor ID (ORCID)",
+                        "registry_identifier": null
+                    }
+                ]
+            },
+            {
+                "object_type": "Funding",
+                "funder": {
+                    "name": "National Institute of Mental Health",
+                    "abbreviation": "NIMH",
+                    "registry": "Research Organization Registry (ROR)",
+                    "registry_identifier": "04xeg9z08"
+                },
+                "grant_number": "U01MH130907",
+                "fundee": [
+                    {
+                        "object_type": "Person",
+                        "name": "Marina Garrett",
+                        "registry": "Open Researcher and Contributor ID (ORCID)",
+                        "registry_identifier": null
+                    }
+                ]
+            }
+        ],
+        "data_level": "derived",
+        "group": null,
+        "investigators": [
+            {
+                "object_type": "Person",
+                "name": "Marina Garrett",
+                "registry": "Open Researcher and Contributor ID (ORCID)",
+                "registry_identifier": null
+            },
+            {
+                "object_type": "Person",
+                "name": "Peter Groblewski",
+                "registry": "Open Researcher and Contributor ID (ORCID)",
+                "registry_identifier": null
+            }
+        ],
+        "project_name": "Learning mFISH-V1omFISH",
+        "restrictions": null,
+        "modalities": [
+            {
+                "name": "Selective plane illumination microscopy",
+                "abbreviation": "SPIM"
+            }
+        ],
+        "source_data": [
+            "HCR_876351_2026-12-03_02-00-00"
+        ],
+        "data_summary": null
+    },
+    "procedures": {
+        "describedBy": "https://raw.githubusercontent.com/AllenNeuralDynamics/aind-data-schema/main/src/aind_data_schema/core/procedures.py",
+        "schema_version": "1.2.1",
+        "subject_id": "876351",
+        "subject_procedures": [
+            {
+                "procedure_type": "Surgery",
+                "start_date": "2026-10-26",
+                "experimenter_full_name": "14394",
+                "iacuc_protocol": "2402",
+                "animal_weight_prior": null,
+                "animal_weight_post": null,
+                "weight_unit": "gram",
+                "anaesthesia": null,
+                "workstation_id": null,
+                "procedures": [
+                    {
+                        "procedure_type": "Perfusion",
+                        "output_specimen_ids": [
+                            "876351"
+                        ],
+                        "protocol_id": "dx.doi.org/10.17504/protocols.io.8epv51bejl1b/v6"
+                    }
+                ],
+                "notes": null
+            }
+        ],
+        "specimen_procedures": [],
+        "notes": null
+    },
+    "session": null,
+    "rig": null,
+    "processing": {
+        "object_type": "Processing",
+        "describedBy": "https://raw.githubusercontent.com/AllenNeuralDynamics/aind-data-schema/main/src/aind_data_schema/core/processing.py",
+        "schema_version": "2.3.1",
+        "data_processes": [
+            {
+                "object_type": "Data process",
+                "process_type": "Other",
+                "name": "Other_1",
+                "stage": "Processing",
+                "code": {
+                    "object_type": "Code",
+                    "url": "ghcr.io/allenneuraldynamics/aind-hcr-data-transformation",
+                    "name": "Other",
+                    "version": "unknown",
+                    "commit_hash": null,
+                    "container": null,
+                    "run_script": null,
+                    "language": null,
+                    "language_version": null,
+                    "input_data": null,
+                    "parameters": {
+                        "s3_location": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00/SPIM",
+                        "output_directory": "/allen/aind/stage/svc_aind_airflow/prod/HCR_876351_2026-12-03_02-00-00_9df3b4f562/SPIM",
+                        "input_source": "/allen/aind/stage/Z1/Jazmin/2026/probe_characterization/261206/HCR_876531_2026-12-03_02-00-00",
+                        "num_of_partitions": 48
+                    },
+                    "core_dependency": null
+                },
+                "experimenters": [
+                    "AIND Scientific Computing"
+                ],
+                "pipeline_name": null,
+                "start_date_time": "2026-12-07T23:44:39Z",
+                "end_date_time": "2026-12-07T23:47:44Z",
+                "output_path": "/allen/aind/stage/svc_aind_airflow/prod/HCR_876351_2026-12-03_02-00-00_9df3b4f562/SPIM",
+                "output_parameters": {},
+                "notes": "(v1v2 upgrade) Process type is unknown, no notes were provided.",
+                "resources": null
+            },
+            {
+                "object_type": "Data process",
+                "process_type": "Other",
+                "name": "Pipeline dispatch",
+                "stage": "Processing",
+                "code": {
+                    "object_type": "Code",
+                    "url": "https://github.com/AllenNeuralDynamics/aind-proteomics-pipeline-dispatcher",
+                    "name": "Pipeline dispatch",
+                    "version": "1.0.0",
+                    "commit_hash": null,
+                    "container": null,
+                    "run_script": null,
+                    "language": null,
+                    "language_version": null,
+                    "input_data": null,
+                    "parameters": {
+                        "mode": "radial_correction",
+                        "bucket_name": "aind-open-data",
+                        "dataset_name": "HCR_876351_2026-12-03_02-00-00",
+                        "new_dataset_name": "HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31",
+                        "n_workers": 7
+                    },
+                    "core_dependency": null
+                },
+                "experimenters": [
+                    "Carson Berry"
+                ],
+                "pipeline_name": null,
+                "start_date_time": "2026-12-07T23:54:31.294200Z",
+                "end_date_time": "2026-12-07T23:54:33.326205Z",
+                "output_path": null,
+                "output_parameters": null,
+                "notes": "Dispatched the proteomics pipeline 'radial_correction' step for HCR_876351_2026-12-03_02-00-00 across 7 worker(s), writing to s3://aind-open-data/HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31.",
+                "resources": null
+            },
+            {
+                "object_type": "Data process",
+                "process_type": "Image flat-field correction",
+                "name": "Image flat-field correction",
+                "stage": "Processing",
+                "code": {
+                    "object_type": "Code",
+                    "url": "https://github.com/AllenNeuralDynamics/aind-flatfield-correction",
+                    "name": "aind-flatfield-correction",
+                    "version": "1.0.1",
+                    "commit_hash": null,
+                    "container": null,
+                    "run_script": "/code/run",
+                    "language": "Python",
+                    "language_version": null,
+                    "input_data": null,
+                    "parameters": {
+                        "input_data_path": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00/SPIM",
+                        "output_data_path": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31/flatfield_correction",
+                        "pyramid_level": 3,
+                        "darkfield_value": 90,
+                        "method": "fit",
+                        "max_fit_planes": 2000,
+                        "upsample": true,
+                        "max_eval_slices": 150,
+                        "n_confirm": 1500,
+                        "max_search_minutes": 120
+                    },
+                    "core_dependency": null
+                },
+                "experimenters": [
+                    "Tim Wang"
+                ],
+                "pipeline_name": null,
+                "start_date_time": "2026-12-07T23:59:53.944087Z",
+                "end_date_time": "2026-12-08T00:21:48.713202Z",
+                "output_path": null,
+                "output_parameters": null,
+                "notes": null,
+                "resources": null
+            },
+            {
+                "object_type": "Data process",
+                "process_type": "Image radial correction",
+                "name": "Image radial correction",
+                "stage": "Processing",
+                "code": {
+                    "object_type": "Code",
+                    "url": "https://github.com/AllenNeuralDynamics/aind-z1-radial-correction",
+                    "name": "aind-z1-radial-correction",
+                    "version": "0.0.5",
+                    "commit_hash": "c3510a2b1369f82251ec73e6d739079390534f34",
+                    "container": null,
+                    "run_script": "/code/run",
+                    "language": "Python",
+                    "language_version": null,
+                    "input_data": null,
+                    "parameters": {
+                        "input_location": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00/SPIM",
+                        "output_location": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31/image_radial_correction",
+                        "tensorstore_driver": "zarr3",
+                        "corner_shift": 4.3,
+                        "frac_cutoff": 0.5,
+                        "n_lvls": 6
+                    },
+                    "core_dependency": null
+                },
+                "experimenters": [
+                    "Camilo Laiton",
+                    "Carson Berry"
+                ],
+                "pipeline_name": null,
+                "start_date_time": "2026-12-08T00:26:44.405324Z",
+                "end_date_time": "2026-12-08T00:35:38.141358Z",
+                "output_path": null,
+                "output_parameters": null,
+                "notes": null,
+                "resources": null
+            },
+            {
+                "object_type": "Data process",
+                "process_type": "Image cross-image alignment",
+                "name": "Image cross-image alignment",
+                "stage": "Processing",
+                "code": {
+                    "object_type": "Code",
+                    "url": "https://github.com/AllenNeuralDynamics/aind-z1-camera-alignment",
+                    "name": "aind-z1-camera-alignment",
+                    "version": "0.9.0",
+                    "commit_hash": null,
+                    "container": null,
+                    "run_script": null,
+                    "language": "python",
+                    "language_version": "3.12.4",
+                    "input_data": null,
+                    "parameters": {
+                        "dataset_name": "HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31",
+                        "bucket": "aind-open-data",
+                        "s3_bucket": "aind-open-data",
+                        "z_correct": false,
+                        "pipeline": true,
+                        "s3_zarr_path": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31/image_radial_correction/",
+                        "skip_alignment": false
+                    },
+                    "core_dependency": null
+                },
+                "experimenters": [],
+                "pipeline_name": "aind-Z1-pipeline-1.0.0-production",
+                "start_date_time": "2026-12-08T00:42:07.211376Z",
+                "end_date_time": "2026-12-08T00:42:07.211376Z",
+                "output_path": "/results",
+                "output_parameters": null,
+                "notes": null,
+                "resources": null
+            },
+            {
+                "object_type": "Data process",
+                "process_type": "Image tile alignment",
+                "name": "Image tile alignment",
+                "stage": "Processing",
+                "code": {
+                    "object_type": "Code",
+                    "url": "https://github.com/AllenNeuralDynamics/z1-ph-corr-bigstitcher",
+                    "name": "z1-ph-corr-bigstitcher",
+                    "version": "1.2.7",
+                    "commit_hash": "ab43e2cdaf0c4d68608dce71e00ffc84e6e7cf2f",
+                    "container": null,
+                    "run_script": "/code/run",
+                    "language": "Python",
+                    "language_version": null,
+                    "input_data": null,
+                    "parameters": {
+                        "input_location": "s3://aind-open-data/HCR_876351_2026-12-03_02-00-00_processed_2026-12-07_23-54-31/image_radial_correction",
+                        "output_location": "/tmp/nxf.hwqTIKmqNj/capsule/results/HCR_876351_2026-12-03_02-00-00_stitch_channel_405_params.json",
+                        "stitching": [
+                            "bash",
+                            "/tmp/nxf.hwqTIKmqNj/capsule/code/alignment/run_classes.sh",
+                            "--xml",
+                            "/tmp/nxf.hwqTIKmqNj/capsule/results/bigstitcher.xml",
+                            "--downsampling",
+                            "4,4,4",
+                            "--maxShiftZ",
+                            "32",
+                            "--maxShiftY",
+                            "32",
+                            "--maxShiftX",
+                            "32",
+                            "--minR",
+                            "0.6"
+                        ],
+                        "global_optimization": [
+                            "bash",
+                            "/tmp/nxf.hwqTIKmqNj/capsule/code/alignment/run_classes.sh",
+                            "--xml",
+                            "/tmp/nxf.hwqTIKmqNj/capsule/results/bigstitcher.xml",
+                            "--sourcePoints",
+                            "STITCHING"
+                        ]
+                    },
+                    "core_dependency": null
+                },
+                "experimenters": [
+                    "Sean Fite"
+                ],
+                "pipeline_name": null,
+                "start_date_time": "2026-12-08T00:43:01.186776Z",
+                "end_date_time": "2026-12-08T00:43:18.786638Z",
+                "output_path": null,
+                "output_parameters": null,
+                "notes": "Running stitching and global optimization separately",
+                "resources": null
+            }
+        ],
+        "pipelines": [
+            {
+                "object_type": "Code",
+                "url": "https://codeocean.allenneuraldynamics.org/capsule/6036323/tree",
+                "name": "aind-Z1-pipeline-1.0.0-production",
+                "version": "1.0.0",
+                "commit_hash": null,
+                "container": null,
+                "run_script": null,
+                "language": null,
+                "language_version": null,
+                "input_data": null,
+                "parameters": null,
+                "core_dependency": null
+            }
+        ],
+        "notes": null,
+        "dependency_graph": {
+            "Other_1": [],
+            "Pipeline dispatch": [
+                "Other_1"
+            ]
+        }
+    },
+    "acquisition": {
+        "object_type": "Acquisition",
+        "describedBy": "https://raw.githubusercontent.com/AllenNeuralDynamics/aind-data-schema/main/src/aind_data_schema/core/acquisition.py",
+        "schema_version": "2.0.25",
+        "subject_id": "876531-2",
+        "specimen_id": "876531-2",
+        "acquisition_start_time": "2026-12-03T14:40:48-08:00",
+        "acquisition_end_time": "2026-12-03T14:40:48-08:00",
+        "experimenters": [
+            {
+                "object_type": "Person",
+                "name": "Unknown Zeiss User",
+                "registry": {
+                    "name": "Open Researcher and Contributor ID",
+                    "abbreviation": "ORCID"
+                },
+                "registry_identifier": null
+            }
+        ],
+        "protocol_id": null,
+        "ethics_review_id": null,
+        "instrument_id": "Zeiss Lightsheet 7, Microscope:0",
+        "acquisition_type": "Z1 SPIM Acquisition",
+        "notes": "Light sheet thickness: 4.28 \u00b5m\nIllumination mode: single\nPivot scan: on\nZ-Stack mode: Continuous Drive\nTiles overlap: 5.0 %\nTrack switch mode: Z-Stack\n\nLaser blocking filter:\nTrack1 FW1 : LBF 405/488/561/640\nTrack2 FW1 : LBF 488/594\nTrack3 FW1 : LBF 445/514/640\n\nEmission selection:\nTrack1 CAM BS : SBS LP 490\nTrack1 EF1 : BP 420-470\nTrack1 EF2 : BP 575-615\nTrack2 CAM BS : SBS LP 580\nTrack2 EF1 : BP 505-545\nTrack3 CAM BS : SBS LP 580\nTrack3 EF1 : LP 660",
+        "coordinate_system": {
+            "object_type": "Coordinate system",
+            "name": "SPIM_RPI",
+            "origin": "Origin",
+            "axes": [
+                {
+                    "object_type": "Axis",
+                    "name": "X",
+                    "direction": "Left_to_right"
+                },
+                {
+                    "object_type": "Axis",
+                    "name": "Y",
+                    "direction": "Anterior_to_posterior"
+                },
+                {
+                    "object_type": "Axis",
+                    "name": "Z",
+                    "direction": "Superior_to_inferior"
+                }
+            ],
+            "axis_unit": "micrometer"
+        },
+        "calibrations": [
+            {
+                "object_type": "Laser calibration",
+                "device_name": "405_50",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    50
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    22
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "488_50",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    50
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    27.2
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "514_20",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    20
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    9.1
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "561_50",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    50
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    23.3
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "594_30",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    30
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    8.2
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "638_75",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    75
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    34.6
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            }
+        ],
+        "maintenance": [],
+        "data_streams": [
+            {
+                "object_type": "Data stream",
+                "stream_start_time": "2026-12-03T14:40:48-08:00",
+                "stream_end_time": "2026-12-03T14:40:48-08:00",
+                "modalities": [
+                    {
+                        "name": "Selective plane illumination microscopy",
+                        "abbreviation": "SPIM"
+                    }
+                ],
+                "code": null,
+                "notes": null,
+                "active_devices": [],
+                "configurations": [
+                    {
+                        "object_type": "Imaging config",
+                        "device_name": "Zeiss Lightsheet 7, Microscope:0",
+                        "channels": [
+                            {
+                                "object_type": "Channel",
+                                "channel_name": "561",
+                                "intended_measurement": "",
+                                "detector": {
+                                    "object_type": "Detector config",
+                                    "device_name": "Detector:0:1, pco.edge 4.2, long Camera",
+                                    "exposure_time": 29.96011128,
+                                    "exposure_time_unit": "millisecond",
+                                    "trigger_type": "Internal",
+                                    "compression": null
+                                },
+                                "additional_device_names": null,
+                                "light_sources": [
+                                    {
+                                        "object_type": "Laser config",
+                                        "device_name": "Laser 561-50",
+                                        "wavelength": 561,
+                                        "wavelength_unit": "nanometer",
+                                        "power": 25,
+                                        "power_unit": "percent"
+                                    }
+                                ],
+                                "variable_power": false,
+                                "excitation_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "LBF 405/488/561/640"
+                                    }
+                                ],
+                                "emission_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "SBS LP 490"
+                                    },
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "BP 575-615"
+                                    }
+                                ],
+                                "emission_wavelength": 571,
+                                "emission_wavelength_unit": "nanometer"
+                            },
+                            {
+                                "object_type": "Channel",
+                                "channel_name": "488",
+                                "intended_measurement": "",
+                                "detector": {
+                                    "object_type": "Detector config",
+                                    "device_name": "Detector:1:0, pco.edge 4.2, short Camera",
+                                    "exposure_time": 29.96011128,
+                                    "exposure_time_unit": "millisecond",
+                                    "trigger_type": "Internal",
+                                    "compression": null
+                                },
+                                "additional_device_names": null,
+                                "light_sources": [
+                                    {
+                                        "object_type": "Laser config",
+                                        "device_name": "Laser 488-50",
+                                        "wavelength": 488,
+                                        "wavelength_unit": "nanometer",
+                                        "power": 25,
+                                        "power_unit": "percent"
+                                    }
+                                ],
+                                "variable_power": false,
+                                "excitation_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "LBF 488/594"
+                                    }
+                                ],
+                                "emission_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "SBS LP 580"
+                                    },
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "BP 505-545"
+                                    }
+                                ],
+                                "emission_wavelength": 518,
+                                "emission_wavelength_unit": "nanometer"
+                            },
+                            {
+                                "object_type": "Channel",
+                                "channel_name": "638",
+                                "intended_measurement": "",
+                                "detector": {
+                                    "object_type": "Detector config",
+                                    "device_name": "Detector:2:0, pco.edge 4.2, short Camera",
+                                    "exposure_time": 29.96011128,
+                                    "exposure_time_unit": "millisecond",
+                                    "trigger_type": "Internal",
+                                    "compression": null
+                                },
+                                "additional_device_names": null,
+                                "light_sources": [
+                                    {
+                                        "object_type": "Laser config",
+                                        "device_name": "Laser 638-75",
+                                        "wavelength": 638,
+                                        "wavelength_unit": "nanometer",
+                                        "power": 25,
+                                        "power_unit": "percent"
+                                    }
+                                ],
+                                "variable_power": false,
+                                "excitation_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "LBF 445/514/640"
+                                    }
+                                ],
+                                "emission_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "SBS LP 580"
+                                    },
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "LP 660"
+                                    }
+                                ],
+                                "emission_wavelength": 648,
+                                "emission_wavelength_unit": "nanometer"
+                            },
+                            {
+                                "object_type": "Channel",
+                                "channel_name": "405",
+                                "intended_measurement": "",
+                                "detector": {
+                                    "object_type": "Detector config",
+                                    "device_name": "Detector:0:0, pco.edge 4.2, short Camera",
+                                    "exposure_time": 29.96011128,
+                                    "exposure_time_unit": "millisecond",
+                                    "trigger_type": "Internal",
+                                    "compression": null
+                                },
+                                "additional_device_names": null,
+                                "light_sources": [
+                                    {
+                                        "object_type": "Laser config",
+                                        "device_name": "Laser 405",
+                                        "wavelength": 405,
+                                        "wavelength_unit": "nanometer",
+                                        "power": 25,
+                                        "power_unit": "percent"
+                                    }
+                                ],
+                                "variable_power": false,
+                                "excitation_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "LBF 405/488/561/640"
+                                    }
+                                ],
+                                "emission_filters": [
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "SBS LP 490"
+                                    },
+                                    {
+                                        "object_type": "Device config",
+                                        "device_name": "BP 420-470"
+                                    }
+                                ],
+                                "emission_wavelength": 445,
+                                "emission_wavelength_unit": "nanometer"
+                            }
+                        ],
+                        "coordinate_system": {
+                            "object_type": "Coordinate system",
+                            "name": "IMAGE_XYZ",
+                            "origin": "Origin",
+                            "axes": [
+                                {
+                                    "object_type": "Axis",
+                                    "name": "X",
+                                    "direction": "Other"
+                                },
+                                {
+                                    "object_type": "Axis",
+                                    "name": "Y",
+                                    "direction": "Other"
+                                },
+                                {
+                                    "object_type": "Axis",
+                                    "name": "Z",
+                                    "direction": "Other"
+                                }
+                            ],
+                            "axis_unit": "pixel"
+                        },
+                        "images": [
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0000_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0001_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0001_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0001_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0001_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0001_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0001_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0002_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0002_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0002_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0002_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0000_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0002_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0002_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0002_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0002_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0003_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0003_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0003_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0003_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0003_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0003_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0000_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0003_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            225.07972533865598,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0003_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0004_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0004_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0004_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0004_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0004_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0004_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0004_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0004_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0000_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0005_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0005_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0005_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0005_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0005_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0005_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0005_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0005_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0000_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "488",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0000_Z_0000_ch_488.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "638",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0000_Z_0000_ch_638.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0001_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "561",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            224.83292739420568,
+                                            -674.9923780715176,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0001_Y_0001_Z_0000_ch_561.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            },
+                            {
+                                "object_type": "Image spim",
+                                "channel_name": "405",
+                                "dimensions_unit": "pixel",
+                                "image_to_acquisition_transform": [
+                                    {
+                                        "object_type": "Scale",
+                                        "scale": [
+                                            0.24679794445028067,
+                                            0.24679794445028067,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "object_type": "Translation",
+                                        "translation": [
+                                            -224.83292739420568,
+                                            -1125.3986266932798,
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "dimensions": {
+                                    "object_type": "Scale",
+                                    "scale": [
+                                        1920,
+                                        1920,
+                                        906
+                                    ]
+                                },
+                                "file_name": "Tile_X_0000_Y_0000_Z_0000_ch_405.ome.zarr",
+                                "imaging_angle": 0,
+                                "imaging_angle_unit": "degrees",
+                                "image_start_time": null,
+                                "image_end_time": null
+                            }
+                        ],
+                        "sampling_strategy": null
+                    },
+                    {
+                        "object_type": "Sample chamber config",
+                        "device_name": "Sample Chamber",
+                        "chamber_immersion": {
+                            "object_type": "Immersion",
+                            "medium": "water",
+                            "refractive_index": 1.333
+                        },
+                        "sample_immersion": null
+                    }
+                ],
+                "connections": []
+            }
+        ],
+        "stimulus_epochs": [],
+        "subject_details": null
+    },
+    "instrument": {
+        "object_type": "Instrument",
+        "describedBy": "https://raw.githubusercontent.com/AllenNeuralDynamics/aind-data-schema/main/src/aind_data_schema/core/instrument.py",
+        "schema_version": "2.0.29",
+        "location": "420",
+        "instrument_id": "Zeiss Lightsheet 7, Microscope:0",
+        "modification_date": "2025-06-06",
+        "modalities": [
+            {
+                "name": "Selective plane illumination microscopy",
+                "abbreviation": "SPIM"
+            }
+        ],
+        "calibrations": [
+            {
+                "object_type": "Laser calibration",
+                "device_name": "405_50",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    50
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    22
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "488_50",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    50
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    27.2
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "514_20",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    20
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    9.1
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "561_50",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    50
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    23.3
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "594_30",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    30
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    8.2
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            },
+            {
+                "object_type": "Laser calibration",
+                "device_name": "638_75",
+                "calibration_date": "2024-10-02T00:00:00-07:00",
+                "description": "Laser power measured for various percentage output strengths",
+                "input": [
+                    75
+                ],
+                "input_unit": "milliwatt",
+                "output": [
+                    34.6
+                ],
+                "output_unit": "milliwatt",
+                "notes": "Output power measeure after acousto-optic tuneable filter (AOTF)"
+            }
+        ],
+        "coordinate_system": {
+            "object_type": "Coordinate system",
+            "name": "SPIM_RPI",
+            "origin": "Origin",
+            "axes": [
+                {
+                    "object_type": "Axis",
+                    "name": "X",
+                    "direction": "Left_to_right"
+                },
+                {
+                    "object_type": "Axis",
+                    "name": "Y",
+                    "direction": "Anterior_to_posterior"
+                },
+                {
+                    "object_type": "Axis",
+                    "name": "Z",
+                    "direction": "Superior_to_inferior"
+                }
+            ],
+            "axis_unit": "micrometer"
+        },
+        "temperature_control": false,
+        "notes": null,
+        "connections": [],
+        "components": [
+            {
+                "object_type": "Microscope",
+                "name": "Zeiss Lightsheet 7 Zeiss Lightsheet 7, Microscope:0",
+                "serial_number": "2595000298",
+                "manufacturer": {
+                    "name": "Carl Zeiss",
+                    "abbreviation": null,
+                    "registry": {
+                        "name": "Research Organization Registry",
+                        "abbreviation": "ROR"
+                    },
+                    "registry_identifier": "01xk5xs43"
+                },
+                "model": "Lightsheet Z.1",
+                "additional_settings": null,
+                "notes": "This is a dual-camera lightsheet microscope with multiple laser lines and filter wheels."
+            },
+            {
+                "object_type": "Objective",
+                "name": "Detection Objective",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Carl Zeiss",
+                    "abbreviation": null,
+                    "registry": {
+                        "name": "Research Organization Registry",
+                        "abbreviation": "ROR"
+                    },
+                    "registry_identifier": "01xk5xs43"
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "W Plan-Apochromat 20x/1.0 Corr_4909000329",
+                "numerical_aperture": "1.0",
+                "magnification": "20.0",
+                "immersion": "water",
+                "objective_type": null
+            },
+            {
+                "object_type": "Detector",
+                "name": "Detector:0",
+                "serial_number": "61008897",
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": "pco.edge 4.2",
+                "additional_settings": null,
+                "notes": "Manufacturer: Excelitas Technologies",
+                "detector_type": "Camera",
+                "data_interface": "USB",
+                "cooling": "Water",
+                "frame_rate": null,
+                "frame_rate_unit": null,
+                "immersion": null,
+                "chroma": null,
+                "sensor_width": null,
+                "sensor_height": null,
+                "size_unit": "pixel",
+                "sensor_format": null,
+                "sensor_format_unit": null,
+                "bit_depth": null,
+                "bin_mode": "None",
+                "bin_width": null,
+                "bin_height": null,
+                "bin_unit": "pixel",
+                "gain": null,
+                "crop_offset_x": null,
+                "crop_offset_y": null,
+                "crop_width": null,
+                "crop_height": null,
+                "crop_unit": "pixel",
+                "recording_software": null,
+                "driver": null,
+                "driver_version": null
+            },
+            {
+                "object_type": "Detector",
+                "name": "Detector:1",
+                "serial_number": "61008901",
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": "pco.edge 4.2",
+                "additional_settings": null,
+                "notes": "Manufacturer: Excelitas Technologies",
+                "detector_type": "Camera",
+                "data_interface": "USB",
+                "cooling": "Water",
+                "frame_rate": null,
+                "frame_rate_unit": null,
+                "immersion": null,
+                "chroma": null,
+                "sensor_width": null,
+                "sensor_height": null,
+                "size_unit": "pixel",
+                "sensor_format": null,
+                "sensor_format_unit": null,
+                "bit_depth": null,
+                "bin_mode": "None",
+                "bin_width": null,
+                "bin_height": null,
+                "bin_unit": "pixel",
+                "gain": null,
+                "crop_offset_x": null,
+                "crop_offset_y": null,
+                "crop_width": null,
+                "crop_height": null,
+                "crop_unit": "pixel",
+                "recording_software": null,
+                "driver": null,
+                "driver_version": null
+            },
+            {
+                "object_type": "Laser",
+                "name": "Laser 405_50",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Manufacturer: Lasos",
+                "wavelength": 405,
+                "wavelength_unit": "nanometer",
+                "coupling": null,
+                "coupling_efficiency": null,
+                "coupling_efficiency_unit": "percent"
+            },
+            {
+                "object_type": "Laser",
+                "name": "Laser 488_50",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Manufacturer: Lasos",
+                "wavelength": 488,
+                "wavelength_unit": "nanometer",
+                "coupling": null,
+                "coupling_efficiency": null,
+                "coupling_efficiency_unit": "percent"
+            },
+            {
+                "object_type": "Laser",
+                "name": "Laser 514_20",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Manufacturer: Lasos",
+                "wavelength": 514,
+                "wavelength_unit": "nanometer",
+                "coupling": null,
+                "coupling_efficiency": null,
+                "coupling_efficiency_unit": "percent"
+            },
+            {
+                "object_type": "Laser",
+                "name": "Laser 561_50",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Manufacturer: Lasos",
+                "wavelength": 561,
+                "wavelength_unit": "nanometer",
+                "coupling": null,
+                "coupling_efficiency": null,
+                "coupling_efficiency_unit": "percent"
+            },
+            {
+                "object_type": "Laser",
+                "name": "Laser 594_30",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Manufacturer: Lasos",
+                "wavelength": 594,
+                "wavelength_unit": "nanometer",
+                "coupling": null,
+                "coupling_efficiency": null,
+                "coupling_efficiency_unit": "percent"
+            },
+            {
+                "object_type": "Laser",
+                "name": "Laser 638_75",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Manufacturer: Lasos",
+                "wavelength": 638,
+                "wavelength_unit": "nanometer",
+                "coupling": null,
+                "coupling_efficiency": null,
+                "coupling_efficiency_unit": "percent"
+            },
+            {
+                "object_type": "Filter",
+                "name": "LBF 405/488/561/640",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 1",
+                "filter_type": "Notch",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "LBF 488/594",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 1",
+                "filter_type": "Notch",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "LBF 445/515/638",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 1",
+                "filter_type": "Notch",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "SBS LP 490",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 1",
+                "filter_type": "Dichroic",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "SBS LP 490",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 1",
+                "filter_type": "Dichroic",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "SBS LP 560",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 1",
+                "filter_type": "Dichroic",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "SBS LP 580",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 1",
+                "filter_type": "Dichroic",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "BP 420-470",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 2",
+                "filter_type": "Band pass",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "BP 505-545",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 2",
+                "filter_type": "Band pass",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "BP 525-565",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 2",
+                "filter_type": "Band pass",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "BP 575-615",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 2",
+                "filter_type": "Band pass",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "BP 605-700",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 2",
+                "filter_type": "Band pass",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Filter",
+                "name": "LP 585",
+                "serial_number": null,
+                "manufacturer": {
+                    "name": "Other",
+                    "abbreviation": null,
+                    "registry": null,
+                    "registry_identifier": null
+                },
+                "model": null,
+                "additional_settings": null,
+                "notes": "Filter Wheel 2",
+                "filter_type": "Long pass",
+                "cut_off_wavelength": null,
+                "cut_on_wavelength": null,
+                "center_wavelength": null,
+                "wavelength_unit": "nanometer"
+            },
+            {
+                "object_type": "Scanning stage",
+                "name": "Zeiss Lightsheet 7 Scanning X Stage",
+                "serial_number": null,
+                "manufacturer": null,
+                "model": null,
+                "additional_settings": null,
+                "notes": null,
+                "travel": "100.0",
+                "travel_unit": "millimeter",
+                "firmware": null,
+                "stage_axis_direction": "Perpendicular axis",
+                "stage_axis_name": "X"
+            },
+            {
+                "object_type": "Scanning stage",
+                "name": "Zeiss Lightsheet 7 Scanning Y Stage",
+                "serial_number": null,
+                "manufacturer": null,
+                "model": null,
+                "additional_settings": null,
+                "notes": null,
+                "travel": "100.0",
+                "travel_unit": "millimeter",
+                "firmware": null,
+                "stage_axis_direction": "Perpendicular axis",
+                "stage_axis_name": "Y"
+            },
+            {
+                "object_type": "Scanning stage",
+                "name": "Zeiss Lightsheet 7 Scanning Z Stage",
+                "serial_number": null,
+                "manufacturer": null,
+                "model": null,
+                "additional_settings": null,
+                "notes": null,
+                "travel": "100.0",
+                "travel_unit": "millimeter",
+                "firmware": null,
+                "stage_axis_direction": "Detection axis",
+                "stage_axis_name": "Z"
+            }
+        ]
+    },
+    "quality_control": null
+}
